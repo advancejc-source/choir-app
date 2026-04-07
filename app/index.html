@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>詩班合唱小提醒</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Home ===== -->
+  <section id="page-home" class="page">
+    <header class="page-header">
+      <h1>詩班合唱小提醒</h1>
+      <p>選擇你的角色</p>
+    </header>
+    <div class="role-buttons">
+      <button id="btn-conductor" class="btn-role btn-role--conductor">
+        <span class="icon">&#x1F468;&#x200D;&#x1F3EB;</span>
+        <span>我是指揮</span>
+      </button>
+      <button id="btn-member" class="btn-role btn-role--member">
+        <span class="icon">&#x1F3A4;</span>
+        <span>我是團員</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== Conductor: Song List ===== -->
+  <section id="page-conductor-songs" class="page">
+    <div class="top-bar">
+      <button id="btn-back-home" class="btn-back" aria-label="返回">&#x2190;</button>
+      <h2>歌曲列表</h2>
+    </div>
+    <button id="btn-add-song" class="btn-add">＋ 新增歌曲</button>
+    <div id="song-list" class="song-list"></div>
+  </section>
+
+  <!-- ===== Conductor: Song Detail ===== -->
+  <section id="page-conductor-song-detail" class="page">
+    <div class="top-bar">
+      <button id="btn-back-songs" class="btn-back" aria-label="返回">&#x2190;</button>
+      <h2 id="detail-song-name">歌曲名稱</h2>
+    </div>
+    <button id="btn-add-section" class="btn-add">＋ 新增段落</button>
+    <div id="section-list" class="section-list"></div>
+  </section>
+
+  <!-- ===== Conductor: Section Workbench ===== -->
+  <section id="page-conductor-section-workbench" class="page">
+    <div class="top-bar">
+      <button id="btn-back-detail" class="btn-back" aria-label="返回">&#x2190;</button>
+      <div class="top-bar-titles">
+        <h2 id="wb-song-name">歌曲</h2>
+        <p id="wb-section-name" class="top-bar-sub">段落</p>
+      </div>
+    </div>
+    <div id="track-list" class="track-list"></div>
+  </section>
+
+  <!-- ===== Conductor: Track Manage ===== -->
+  <section id="page-conductor-track-manage" class="page">
+    <div class="top-bar">
+      <button id="btn-back-workbench" class="btn-back" aria-label="返回">&#x2190;</button>
+      <div class="top-bar-titles">
+        <h2 id="tm-song-name">歌曲</h2>
+        <p id="tm-section-name" class="top-bar-sub">段落</p>
+      </div>
+    </div>
+    <div class="tm-part-header">
+      <span id="tm-part-icon" class="tm-part-icon"></span>
+      <span id="tm-part-label" class="tm-part-label"></span>
+      <span id="tm-part-status" class="track-status track-status--empty"></span>
+    </div>
+    <div class="tm-actions">
+      <input type="file" id="tm-file-input" accept="audio/*" hidden>
+      <button id="btn-tm-upload" class="btn-action btn-action--upload">
+        <span class="btn-action-icon">&#x1F4C1;</span>
+        <span>上傳音檔</span>
+      </button>
+      <button id="btn-tm-record" class="btn-action btn-action--record">
+        <span class="btn-action-icon">&#x23FA;</span>
+        <span>現場錄音</span>
+      </button>
+      <button id="btn-tm-play" class="btn-action btn-action--play" disabled>
+        <span class="btn-action-icon">&#x25B6;</span>
+        <span>播放試聽</span>
+      </button>
+    </div>
+    <p id="tm-status-text" class="tm-status-text"></p>
+  </section>
+
+  <!-- ===== Member: Song List ===== -->
+  <section id="page-member-songs" class="page">
+    <div class="top-bar">
+      <button id="btn-member-back-home" class="btn-back" aria-label="返回">&#x2190;</button>
+      <h2>選擇歌曲</h2>
+    </div>
+    <div id="member-song-list" class="song-list"></div>
+  </section>
+
+  <!-- ===== Member: Song Detail (sections) ===== -->
+  <section id="page-member-song-detail" class="page">
+    <div class="top-bar">
+      <button id="btn-member-back-songs" class="btn-back" aria-label="返回">&#x2190;</button>
+      <h2 id="member-detail-song-name">歌曲</h2>
+    </div>
+    <p class="sub-heading">選擇段落</p>
+    <div id="member-section-list" class="section-list"></div>
+  </section>
+
+  <!-- ===== Member: Practice ===== -->
+  <section id="page-member-practice" class="page">
+    <!-- Onboarding overlay (shown once) -->
+    <div id="onboarding-overlay" class="onboarding-overlay" hidden>
+      <div class="onboarding-card">
+        <p class="onboarding-wave">&#x1F44B;</p>
+        <p class="onboarding-title">第一次使用？</p>
+        <ol class="onboarding-steps">
+          <li>勾選聲部</li>
+          <li>按播放</li>
+          <li>試著錄音比對</li>
+        </ol>
+        <button id="btn-onboarding-dismiss" class="btn-action btn-action--play">我知道了</button>
+      </div>
+    </div>
+    <div class="top-bar">
+      <button id="btn-member-back-detail" class="btn-back" aria-label="返回">&#x2190;</button>
+      <div class="top-bar-titles">
+        <h2 id="mp-song-name">歌曲</h2>
+        <p id="mp-section-name" class="top-bar-sub">段落</p>
+      </div>
+    </div>
+    <div class="mp-guide">
+      <p>1. 勾選要聽的聲部 → 2. 按播放 → 3. 錄下自己的聲音 → 4. 用「播放比對」檢查是否對齊</p>
+    </div>
+    <p id="mp-hint" class="mp-hint">&#x1F449; 請先勾選要練習的聲部</p>
+    <div id="mp-track-checks" class="mp-track-checks"></div>
+    <div class="mp-controls">
+      <button id="btn-mp-play" class="btn-action btn-action--play" disabled>
+        <span class="btn-action-icon">&#x25B6;</span>
+        <span>播放</span>
+      </button>
+      <button id="btn-mp-stop" class="btn-action btn-action--stop" disabled>
+        <span class="btn-action-icon">&#x23F9;</span>
+        <span>停止</span>
+      </button>
+    </div>
+    <div class="mr-controls">
+      <p class="sub-heading">我的錄音</p>
+      <div class="mr-offset">
+        <label for="mr-offset-slider">錄音延遲：<span id="mr-offset-value">0ms</span></label>
+        <input type="range" id="mr-offset-slider" min="-1000" max="1000" value="0" step="10">
+      </div>
+      <div class="mr-buttons">
+        <button id="btn-mr-record" class="btn-action btn-action--record">
+          <span class="btn-action-icon">&#x23FA;</span>
+          <span>錄下我的聲音</span>
+        </button>
+        <button id="btn-mr-compare" class="btn-action btn-action--play" disabled>
+          <span class="btn-action-icon">&#x1F50A;</span>
+          <span>播放比對</span>
+        </button>
+        <button id="btn-mr-clear" class="btn-action btn-action--clear" disabled>
+          <span class="btn-action-icon">&#x1F5D1;</span>
+          <span>清除我的錄音</span>
+        </button>
+      </div>
+    </div>
+    <button id="btn-mp-reset" class="btn-action btn-action--clear">
+      <span class="btn-action-icon">&#x1F504;</span>
+      <span>重置練習</span>
+    </button>
+    <p id="mp-status-text" class="tm-status-text"></p>
+  </section>
+
+  <!-- ===== Modal: Add Section ===== -->
+  <div id="modal-add-section" class="modal">
+    <div class="modal-box">
+      <h3>新增段落</h3>
+      <input id="input-section-name" type="text" placeholder="例如：全曲、第一段" autocomplete="off">
+      <div class="modal-actions">
+        <button id="btn-section-cancel" class="btn-modal-cancel">取消</button>
+        <button id="btn-section-confirm" class="btn-modal-confirm">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Add Custom Track ===== -->
+  <div id="modal-add-custom-track" class="modal">
+    <div class="modal-box">
+      <h3>新增聲部</h3>
+      <input id="input-custom-track-name" type="text" placeholder="例如：第二女高音、朗讀" autocomplete="off">
+      <div class="modal-actions">
+        <button id="btn-custom-track-cancel" class="btn-modal-cancel">取消</button>
+        <button id="btn-custom-track-confirm" class="btn-modal-confirm">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Add Song ===== -->
+  <div id="modal-add-song" class="modal">
+    <div class="modal-box">
+      <h3>新增歌曲</h3>
+      <input id="input-song-name" type="text" placeholder="輸入歌曲名稱" autocomplete="off">
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn-modal-cancel">取消</button>
+        <button id="btn-modal-confirm" class="btn-modal-confirm">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js?v=3"></script>
+</body>
+</html>
